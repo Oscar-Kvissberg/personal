@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useState } from 'react'
 import Image from 'next/image'
-import { UserCircleIcon, RocketLaunchIcon, CakeIcon, CreditCardIcon, RectangleGroupIcon, DocumentTextIcon, SparklesIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
+import { UserCircleIcon, RocketLaunchIcon, CakeIcon, CreditCardIcon, RectangleGroupIcon, DocumentTextIcon, SparklesIcon, ChevronDownIcon, ChartBarIcon } from '@heroicons/react/24/outline'
 import MusicPlayer from './MusicPlayer'
 
 declare global {
@@ -30,8 +30,17 @@ const Navbar = () => {
             }
         }
 
+        // Klick i en iframe når inte dokumentet, men fönstret tappar fokus
+        const handleBlur = () => {
+            if (document.activeElement?.tagName === 'IFRAME') setIsOpen(false)
+        }
+
         document.addEventListener('mousedown', handleClickOutside)
-        return () => document.removeEventListener('mousedown', handleClickOutside)
+        window.addEventListener('blur', handleBlur)
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside)
+            window.removeEventListener('blur', handleBlur)
+        }
     }, [])
 
     return (
@@ -103,6 +112,14 @@ const Navbar = () => {
                         >
                             <CakeIcon className="w-5 h-5" />
                             FPL
+                        </Link>
+                        <Link
+                            href="/valuation"
+                            onClick={() => setIsOpen(false)}
+                            className="text-gray-200 hover:text-white transition-all duration-200 flex items-center gap-3 p-2 rounded-lg hover:bg-gray-800/30 hover:shadow-lg"
+                        >
+                            <ChartBarIcon className="w-5 h-5" />
+                            Company Valuation
                         </Link>
                         
                         {/* Lexington Dropdown */}
